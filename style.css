@@ -770,3 +770,8 @@ h1, h2, h3, p { margin: 0; }
       linear-gradient(180deg, rgba(7,21,55,.78) 0%, rgba(10,31,74,.72) 45%, rgba(7,21,55,.9) 100%); }
 }
 @media (prefers-reduced-motion: reduce) { .hero__bg { animation: none; transition: none; } }
+
+/* email always on one line in its contact card */
+.ccard--navy b.big { font-size: clamp(15px, 1.6vw, 19px); overflow-wrap: normal; word-break: keep-all; white-space: nowrap; }
+@media (max-width: 900px) { .ccard--navy b.big { font-size: 19px; } }
+@media (max-width: 360px) { .ccard--navy b.big { font-size: 17px; } }
