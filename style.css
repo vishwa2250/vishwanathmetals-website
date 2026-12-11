@@ -681,7 +681,6 @@ h1, h2, h3, p { margin: 0; }
   .mbar__btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; }
   .mbar__btn--call { background: #0A2540; color: #fff; }
   .mbar__btn--wa { background: #25D366; color: #fff; }
-  body { padding-bottom: 72px; }
 
   /* Products: two per row, compact */
   .pgrid { grid-template-columns: 1fr 1fr; gap: 12px; }
