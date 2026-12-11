@@ -77,6 +77,18 @@
     startRot();
   }
 
+
+  // ---- Hero background photos: crossfade ----
+  var bgs = $$('.hero__bg');
+  if (bgs.length > 1 && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var bi = 0;
+    setInterval(function () {
+      bgs[bi].classList.remove('is-on');
+      bi = (bi + 1) % bgs.length;
+      bgs[bi].classList.add('is-on');
+    }, 6000);
+  }
+
   // ---- 3D hero photos follow the mouse ----
   var heroEl = $('#home');
   var stage = $('#heroStage');

@@ -617,3 +617,156 @@ h1, h2, h3, p { margin: 0; }
   .rotator__item { transform: none !important; filter: none !important; transition: opacity .4s; }
   .rdot.is-active::after { animation: none; transform: none; }
 }
+
+/* ===================================================
+   Medium screens (laptops/tablets 901–1100px):
+   keep photos on the RIGHT, level with the headline
+   =================================================== */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .hero__grid { grid-template-columns: 1.05fr 1fr; gap: 28px; align-items: start; }
+  .hero__title { font-size: clamp(44px, 6.2vw, 68px); }
+  .hero__visual { min-height: 470px; max-width: none; margin-top: 10px; }
+  .shot--wide { left: auto; right: -12px; top: 0; width: 100%; }
+  .shot--tall { left: 6px; top: 150px; width: 46%; }
+}
+/* Tablets below 900px: photos still stack under the text, but sit
+   closer to it and lean to the right */
+@media (min-width: 641px) and (max-width: 900px) {
+  .hero__visual { width: 100%; max-width: 640px; margin-left: auto; margin-top: -10px; min-height: 470px; }
+  .shot--wide { left: 130px; right: 0; width: auto; }
+}
+
+/* keep menu labels on one line */
+.nav > a { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1100px) { .nav { gap: 22px; margin-left: 28px; } }
+
+/* 6 products: neat 3 + 3 rows on desktop */
+@media (min-width: 901px) { .pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ===================================================
+   Tighter, even spacing between all sections
+   =================================================== */
+#products   { padding-top: 56px; padding-bottom: 48px; }
+#services   { padding-top: 56px; padding-bottom: 56px; }
+#why        { padding-top: 72px; padding-bottom: 72px; }
+#industries { padding-top: 56px; padding-bottom: 48px; }
+#about      { padding-top: 64px; padding-bottom: 64px; }
+.cta        { padding-top: 48px; padding-bottom: 56px; }
+.head       { margin-bottom: 36px; }
+.tabs       { margin-bottom: 32px; }
+@media (max-width: 640px) {
+  #products, #services, #industries { padding-top: 44px; padding-bottom: 40px; }
+  #why, #about { padding-top: 52px; padding-bottom: 52px; }
+  .cta { padding-top: 40px; padding-bottom: 44px; }
+  .head { margin-bottom: 28px; }
+}
+
+/* ===================================================
+   Phone view refinements
+   =================================================== */
+/* bigger tap area for the headline bars (all sizes) */
+.rdot { height: 18px; background: none !important; overflow: visible; }
+.rdot::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 5px; margin-top: -2.5px; border-radius: 999px; background: rgba(10,31,74,.18); }
+.rdot.is-active::before { background: rgba(10,31,74,.32); }
+.rdot:hover::before { background: rgba(10,31,74,.3); }
+.rdot.is-active::after { inset: auto 0 auto 0; top: 50%; height: 5px; margin-top: -2.5px; border-radius: 999px; }
+.rotator__dots { margin-top: -16px; }
+
+/* phone-only bottom contact bar */
+.mbar { display: none; }
+@media (max-width: 640px) {
+  .mbar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.92); backdrop-filter: blur(12px);
+    box-shadow: 0 -8px 24px -12px rgba(10,37,64,.35); }
+  .mbar__btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; }
+  .mbar__btn--call { background: #0A2540; color: #fff; }
+  .mbar__btn--wa { background: #25D366; color: #fff; }
+  body { padding-bottom: 72px; }
+
+  /* Products: two per row, compact */
+  .pgrid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pcard { border-radius: 14px; }
+  .pcard__img { height: 118px; }
+  .pcard__body { padding: 14px 13px 16px; gap: 6px; }
+  .pcard__body h3 { font-size: 15px; line-height: 1.25; }
+  .pcard__body p { font-size: 12.5px; line-height: 1.5; }
+  .badge { left: 9px; top: 9px; font-size: 10.5px; padding: 4px 8px; }
+  .tabs { margin-bottom: 22px; }
+  .tab { padding: 10px 16px; }
+
+  /* Services: swipe sideways */
+  .sgrid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 -20px; padding: 4px 20px 18px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .sgrid::-webkit-scrollbar { display: none; }
+  .scard { flex: 0 0 82%; scroll-snap-align: center; }
+  .scard__img { height: 170px; }
+  .scard__body { padding: 20px 20px 22px; }
+  .scard__body h3 { font-size: 19px; }
+  .scard__body p { font-size: 14px; }
+  .scard__num { width: 38px; height: 38px; font-size: 13px; }
+  #services .head::after { content: "Swipe to see all services →"; font-size: 13px; font-weight: 600; color: #0A1F4A; opacity: .7; }
+
+  /* Why: compact cards */
+  .bento { gap: 12px; }
+  .bcard { padding: 22px 20px; gap: 8px; }
+  .bcard h3 { font-size: 18px; }
+  .bcard p { font-size: 14px; }
+
+  /* Footer: easier to tap */
+  .footer__nav a { padding: 8px 0; }
+  .footer__bottom { padding-bottom: 22px; }
+
+  /* Floating "core values" card fits neatly */
+  .about__float { min-width: 0; width: 64%; padding: 16px 14px 12px; }
+  .about__float li { font-size: 14px; padding: 6px 8px; }
+}
+@media (max-width: 360px) {
+  .pcard__img { height: 100px; }
+  .pcard__body h3 { font-size: 14px; }
+}
+
+/* ===================================================
+   Hero: two photos as a crossfading full background
+   =================================================== */
+.hero { min-height: 680px; padding-bottom: 96px; isolation: isolate; }
+.hero__gradient { display: none; }
+.hero__bgs { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #0A1F4A; }
+.hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%;
+  opacity: 0; transition: opacity 1.6s ease; animation: heroZoom 16s ease-in-out infinite alternate; }
+.hero__bg.is-on { opacity: 1; }
+@keyframes heroZoom { from { transform: scale(1.02); } to { transform: scale(1.14) translate(-1.5%, -1%); } }
+.hero__shade { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(50% 60% at 95% 0%, rgba(249,115,22,.28), transparent 70%),
+    linear-gradient(90deg, rgba(7,21,55,.94) 0%, rgba(10,31,74,.82) 42%, rgba(10,31,74,.45) 75%, rgba(10,31,74,.25) 100%),
+    linear-gradient(180deg, rgba(7,21,55,.35) 0%, transparent 30%, transparent 75%, rgba(7,21,55,.55) 100%); }
+.hero .header, .hero__grid { position: relative; z-index: 2; }
+.hero__grid { grid-template-columns: 1fr !important; padding-top: 90px; }
+.hero__copy { max-width: 680px; }
+.hero__title { color: #FFFFFF; mix-blend-mode: normal; text-shadow: 0 2px 30px rgba(0,0,0,.25); }
+.hero__lead { color: #D6E0F0; }
+.rdot::before { background: rgba(255,255,255,.28); }
+.rdot.is-active::before { background: rgba(255,255,255,.45); }
+.rdot:hover::before { background: rgba(255,255,255,.5); }
+.quick { background: rgba(255,255,255,.95); box-shadow: 0 18px 40px -16px rgba(0,0,0,.5); }
+
+/* header over the dark photo */
+@media (min-width: 901px) {
+  .nav > a { color: #FFFFFF; }
+  .nav > a:hover { opacity: .75; }
+}
+.header__toggle { background: rgba(255,255,255,.18); }
+.header__toggle span { background: #FFFFFF; }
+
+/* medium screens */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .hero__title { font-size: clamp(48px, 7vw, 76px); }
+}
+/* phones: darker, even shade so text stays readable over the photo */
+@media (max-width: 640px) {
+  .hero { min-height: 620px; padding-bottom: 64px; }
+  .hero__grid { padding-top: 56px; }
+  .hero__bg { object-position: 60% center; }
+  .hero__shade { background:
+      linear-gradient(180deg, rgba(7,21,55,.78) 0%, rgba(10,31,74,.72) 45%, rgba(7,21,55,.9) 100%); }
+}
+@media (prefers-reduced-motion: reduce) { .hero__bg { animation: none; transition: none; } }
